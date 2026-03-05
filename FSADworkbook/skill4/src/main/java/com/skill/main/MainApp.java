@@ -1,5 +1,7 @@
-package com.skill.main;
-
-public class MainApp {
-
+package com.klu.config;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Configuration;
+@Configuration
+@ComponentScan(basePackages = "com.skill.model")
+public class AppConfig {
 }
