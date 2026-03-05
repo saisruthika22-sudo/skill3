@@ -1,38 +1,18 @@
-package com.klu;
-
-import junit.framework.Test;
-import junit.framework.TestCase;
-import junit.framework.TestSuite;
-
-/**
- * Unit test for simple App.
- */
-public class HibernateutilTest 
-    extends TestCase
-{
-    /**
-     * Create the test case
-     *
-     * @param testName name of the test case
-     */
-    public HibernateutilTest( String testName )
-    {
-        super( testName );
-    }
-
-    /**
-     * @return the suite of tests being tested
-     */
-    public static Test suite()
-    {
-        return new TestSuite( HibernateutilTest.class );
-    }
-
-    /**
-     * Rigourous Test :-)
-     */
-    public void testApp()
-    {
-        assertTrue( true );
-    }
+package com.klu.util;
+import org.hibernate.SessionFactory;
+import org.hibernate.cfg.Configuration;
+public class HibernateUtil {
+ private static SessionFactory sessionFactory;
+ static {
+ try {
+ sessionFactory = new Configuration()
+ .configure("hibernate.cfg.xml")
+ .buildSessionFactory();
+ } catch (Exception e) {
+ e.printStackTrace();
+ }
+ }
+ public static SessionFactory getSessionFactory() {
+ return sessionFactory;
+ }
 }
